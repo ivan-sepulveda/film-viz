@@ -6,6 +6,7 @@ import DetailPanel from './components/DetailPanel'
 import type { Attribution, Film, FilmData, Mode, Selection } from './types'
 import { decadeOf, groupMap, groupOf, tally } from './lib/stats'
 import { STEPS, stepColor } from './lib/colors'
+import { loadFilmData } from './lib/data'
 import { buildFeatures, sphericalMean, type CountryFeature } from './lib/world'
 
 const BASE = import.meta.env.BASE_URL
@@ -24,10 +25,7 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch(`${BASE}data/films.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`films.json: HTTP ${r.status}`))))
-      .then(setData)
-      .catch((e) => setError(String(e)))
+    loadFilmData(BASE).then(setData).catch((e) => setError(String(e)))
   }, [])
 
   const features = useMemo(() => (data ? buildFeatures(data.countries) : []), [data])

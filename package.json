@@ -6,7 +6,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "data": "python3 scripts/build_data.py",
-    "enrich": "python3 scripts/enrich.py"
+    "enrich": "python3 scripts/enrich.py",
+    "sql": "python3 scripts/build_sql.py"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

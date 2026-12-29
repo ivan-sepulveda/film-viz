@@ -29,8 +29,14 @@ data/letterboxd/watched.csv      Letterboxd export (Settings → Import & Export
 data/film_metadata.json          production countries (primary first), director, language
         │
         ▼  scripts/geo.py: UN M49 → continent / region
-public/data/films.json           what the app loads
+public/data/films.json           the app's saved copy
+        │
+        ▼  npm run sql
+Supabase, schema `cinemundo`     what the app loads first
 ```
+
+The app reads the films, countries and suggestions from Supabase. If Supabase
+doesn't answer within 4 seconds, it uses `films.json` instead.
 
 - **Countries per film** live in `data/film_metadata.json`. The first country
   in each list is the film's main country. The rest are co-producers. The
@@ -41,7 +47,11 @@ public/data/films.json           what the app loads
   ```bash
   npm run enrich   # looks up missing films on Wikidata (free, no key)
   npm run data
+  npm run sql      # writes data/supabase.sql
   ```
+
+  Then paste `data/supabase.sql` into the Supabase SQL editor and run it. The
+  tables are defined in `data/schema.sql`.
 
   Fix a bad match by editing its row in `film_metadata.json` and setting
   `"source": "curated"` so enrich never overwrites it.
