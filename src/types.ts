@@ -1,0 +1,48 @@
+export interface Country {
+  name: string
+  iso2: string | null
+  mapId: string | null
+  continent: string | null
+  region: string | null
+  m49Region: string | null
+}
+
+export interface Film {
+  uri: string
+  title: string
+  year: number | null
+  watched: string
+  /** ISO alpha-3, primary production country first */
+  countries: string[]
+  director?: string | null
+  language?: string | null
+  source?: string
+}
+
+export interface FilmData {
+  generated: string
+  sourceFile: string
+  films: Film[]
+  unmatched: { uri: string; title: string; year: number | null }[]
+  countries: Record<string, Country>
+  continents: string[]
+  regions: { name: string; continent: string }[]
+  /** one starter film per country, keyed by ISO alpha-3 */
+  suggestions?: Record<string, Suggestion>
+}
+
+export interface Suggestion {
+  title: string
+  year: number
+  director: string
+  note: string
+}
+
+export type Mode = 'country' | 'continent' | 'region'
+/** primary: a film counts only for its main country. all: for every co-producing country. */
+export type Attribution = 'primary' | 'all'
+
+export interface Selection {
+  kind: Mode
+  key: string
+}
