@@ -15,10 +15,10 @@ npm run dev      # opens under /cinemundo/
 
 ## Putting it online
 
-The live copy is part of the portfolio site, at `/cinemundo/`. Run
-`npm run build`, then replace the contents of the `cinemundo/` folder in the
-[portfolio](https://github.com/ivan-sepulveda/portfolio) repo with the
-contents of `dist/`.
+The live copy is part of the [portfolio](https://github.com/ivan-sepulveda/portfolio)
+site, at `/cinemundo/`. Every push to `main` builds the app and updates that
+folder (`.github/workflows/publish.yml`). The workflow signs in with a deploy
+key for the portfolio repo, stored here as the `PORTFOLIO_DEPLOY_KEY` secret.
 
 ## How the data works
 
