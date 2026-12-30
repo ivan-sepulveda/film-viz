@@ -31,11 +31,13 @@ create table cinemundo.film_countries (
 );
 create index on cinemundo.film_countries (iso3);
 create table cinemundo.suggestions (
-  iso3 text primary key references cinemundo.countries(iso3),
+  iso3 text not null references cinemundo.countries(iso3),
+  position smallint not null default 1 check (position >= 1), -- display order
   title text not null,
   year int not null,
   director text not null,
-  note text not null
+  note text not null,
+  primary key (iso3, position)
 );
 
 alter table cinemundo.countries enable row level security;

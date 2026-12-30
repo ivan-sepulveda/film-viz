@@ -22,12 +22,14 @@ async function fromSupabase(): Promise<Pick<FilmData, 'films' | 'countries' | 's
       'films?select=uri,title,year,watched,director,language,source,film_countries(iso3)&order=diary_order&film_countries.order=position',
     ),
     rows<Country & { iso3: string }>('countries?select=iso3,name,iso2,mapId:map_id,continent,region,m49Region:m49_region'),
-    rows<Suggestion & { iso3: string }>('suggestions?select=iso3,title,year,director,note'),
+    rows<Suggestion & { iso3: string }>('suggestions?select=iso3,title,year,director,note&order=iso3,position'),
   ])
+  const byCountry: Record<string, Suggestion[]> = {}
+  for (const { iso3, ...s } of suggestions) (byCountry[iso3] ??= []).push(s)
   return {
     films: films.map(({ film_countries, ...f }) => ({ ...f, countries: film_countries.map((c) => c.iso3) })),
     countries: Object.fromEntries(countries.map(({ iso3, ...c }) => [iso3, c])),
-    suggestions: Object.fromEntries(suggestions.map(({ iso3, ...s }) => [iso3, s])),
+    suggestions: byCountry,
   }
 }
 

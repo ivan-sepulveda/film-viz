@@ -28,7 +28,8 @@ def main() -> None:
                  for k, c in data["countries"].items()]
     films = [[f["uri"], f["title"], f["year"], f["watched"], f["director"], f["language"], f["source"], f["countries"]]
              for f in data["films"]]
-    suggestions = [[k, s["title"], s["year"], s["director"], s["note"]] for k, s in data["suggestions"].items()]
+    suggestions = [[k, n, s["title"], s["year"], s["director"], s["note"]]
+                   for k, picks in data["suggestions"].items() for n, s in enumerate(picks, 1)]
 
     OUT_PATH.write_text(f"""begin;
 
@@ -49,8 +50,8 @@ insert into cinemundo.film_countries (film_uri, position, iso3)
 select r->>0, c.n, c.iso3 from src, jsonb_array_elements_text(r->7) with ordinality c(iso3, n);
 
 delete from cinemundo.suggestions where true;
-insert into cinemundo.suggestions (iso3, title, year, director, note)
-select r->>0, r->>1, (r->>2)::int, r->>3, r->>4
+insert into cinemundo.suggestions (iso3, position, title, year, director, note)
+select r->>0, (r->>1)::int, r->>2, (r->>3)::int, r->>4, r->>5
 from jsonb_array_elements({rows(suggestions)}) r;
 
 commit;

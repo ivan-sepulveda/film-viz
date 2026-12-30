@@ -151,9 +151,9 @@ export default function DetailPanel(p: Props) {
     .sort((a, b) => b.n - a.n || a.c.name.localeCompare(b.c.name))
   const seen = breakdown.filter((b) => b.n > 0)
 
-  // a starter film, only while no film in the whole diary has this as its main country
+  // films to start with, only while no film in the whole diary has this as its main country
   const hasPrimary = kind === 'country' && p.data.films.some((f) => f.countries[0] === key)
-  const suggestion = kind === 'country' && !hasPrimary ? p.data.suggestions?.[key] : undefined
+  const suggestions = (kind === 'country' && !hasPrimary && p.data.suggestions?.[key]) || []
 
   const continent = country?.continent ?? (kind === 'region' ? p.data.regions.find((r) => r.name === key)?.continent : key)
   const accent = CONTINENT_COLORS[continent ?? ''] ?? '#22d3ee'
@@ -206,22 +206,28 @@ export default function DetailPanel(p: Props) {
         {films.length === 0 && <div className="hint">A gap in the map. Nothing from here in your diary yet.</div>}
         {films.length > 0 && <ul className="list inline" role="list">{sorted.map((f) => <FilmRow key={f.uri} f={f} countries={C} focusFilm={p.focusFilm} />)}</ul>}
 
-        {suggestion && country && (
+        {suggestions.length > 0 && country && (
           <>
             <h3 className="section-label suggest-label">SUGGESTED FILMS</h3>
-            <a className="film suggested" target="_blank" rel="noreferrer"
-              href={`https://letterboxd.com/search/films/${encodeURIComponent(suggestion.title)}/`}>
-              <div className="film-top">
-                <span className="film-flags" aria-hidden="true"><span title={country.name}>{flag(country.iso2)}</span></span>
-                <span className="film-title">{suggestion.title}</span><Spoken>, </Spoken>
-                <span className="film-year">{suggestion.year}</span>
-              </div>
-              <div className="film-meta">
-                <span><Spoken>. Directed by </Spoken>{suggestion.director}<Spoken>. </Spoken></span>
-              </div>
-              <div className="film-note">{suggestion.note}</div>
-              <Spoken> Opens a Letterboxd search in a new tab</Spoken>
-            </a>
+            <ul className="list inline" role="list">
+              {suggestions.map((s) => (
+                <li key={s.title}>
+                  <a className="film suggested" target="_blank" rel="noreferrer"
+                    href={`https://letterboxd.com/search/films/${encodeURIComponent(s.title)}/`}>
+                    <div className="film-top">
+                      <span className="film-flags" aria-hidden="true"><span title={country.name}>{flag(country.iso2)}</span></span>
+                      <span className="film-title">{s.title}</span><Spoken>, </Spoken>
+                      <span className="film-year">{s.year}</span>
+                    </div>
+                    <div className="film-meta">
+                      <span><Spoken>. Directed by </Spoken>{s.director}<Spoken>. </Spoken></span>
+                    </div>
+                    <div className="film-note">{s.note}</div>
+                    <Spoken> Opens a Letterboxd search in a new tab</Spoken>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </>
         )}
       </div>

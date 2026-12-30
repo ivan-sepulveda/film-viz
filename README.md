@@ -61,8 +61,8 @@ doesn't answer within 4 seconds, it uses `films.json` instead.
   is counted in the Middle East, Georgia, Armenia and Azerbaijan are grouped
   as the Caucasus, and Cyprus goes in Southern Europe. All of these overrides
   are listed in `scripts/geo.py`.
-- **Suggested films**: `data/suggestions.json` holds one starter film per
-  country. A country's detail panel shows its suggestion while no film in
+- **Suggested films**: `data/suggestions.json` holds a list of films per
+  country. A country's detail panel shows its list, in order, while no film in
   the diary has that country as its main country. Edit or add entries by
   hand, then run `npm run data`.
 - **Upload in the browser**: the ⇪ CSV button loads any `watched.csv` and

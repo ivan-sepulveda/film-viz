@@ -27,8 +27,8 @@ export interface FilmData {
   countries: Record<string, Country>
   continents: string[]
   regions: { name: string; continent: string }[]
-  /** one starter film per country, keyed by ISO alpha-3 */
-  suggestions?: Record<string, Suggestion>
+  /** suggested films per country in display order, keyed by ISO alpha-3 */
+  suggestions?: Record<string, Suggestion[]>
 }
 
 export interface Suggestion {

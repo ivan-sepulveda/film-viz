@@ -187,4 +187,5 @@ h1, h2, h3 { margin: 0; font: inherit; }
 .suggest-label { margin-top: 18px; color: var(--warn); }
 .film.suggested { border: 1px dashed rgba(251,191,36,.45); background: rgba(251,191,36,.04); }
 .film.suggested:hover { border-color: var(--warn); background: rgba(251,191,36,.08); }
+li + li > .film.suggested { margin-top: 6px; }
 .film-note { font-size: 11.5px; color: #9fb0cf; margin-top: 5px; padding-left: 2px; line-height: 1.4; }
