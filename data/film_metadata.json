@@ -62,6 +62,19 @@
     "https://boxd.it/hTha": {"title": "Parasite", "year": 2019, "countries": ["KOR"], "director": "Bong Joon-ho", "language": "Korean", "source": "curated"},
     "https://boxd.it/1JfG": {"title": "The Color of Paradise", "year": 1999, "countries": ["IRN"], "director": "Majid Majidi", "language": "Persian", "source": "curated"},
     "https://boxd.it/oNB8": {"title": "Past Lives", "year": 2023, "countries": ["USA", "KOR"], "director": "Celine Song", "language": "English, Korean", "source": "curated"},
-    "https://boxd.it/i4a":  {"title": "Midnight in Paris", "year": 2011, "countries": ["USA", "ESP"], "director": "Woody Allen", "language": "English", "source": "curated"}
+    "https://boxd.it/i4a":  {"title": "Midnight in Paris", "year": 2011, "countries": ["USA", "ESP"], "director": "Woody Allen", "language": "English", "source": "curated"},
+    "https://boxd.it/1uFk": {"title": "Made in Hong Kong", "year": 1997, "countries": ["HKG"], "director": "Fruit Chan", "language": "Cantonese", "source": "curated"},
+    "https://boxd.it/1Uc4": {"title": "Cowboy Bebop: The Movie", "year": 2001, "countries": ["JPN"], "director": "Shinichirō Watanabe", "language": "Japanese", "source": "curated"},
+    "https://boxd.it/zRNY": {"title": "The Invite", "year": 2026, "countries": ["USA"], "director": "Olivia Wilde", "language": "English", "source": "curated"},
+    "https://boxd.it/2b0E": {"title": "Lost in Translation", "year": 2003, "countries": ["USA", "JPN"], "director": "Sofia Coppola", "language": "English", "source": "curated"},
+    "https://boxd.it/1HbC": {"title": "Days of Being Wild", "year": 1990, "countries": ["HKG"], "director": "Wong Kar-wai", "language": "Cantonese", "source": "curated"},
+    "https://boxd.it/t8W": {"title": "The Green Ray", "year": 1986, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
+    "https://boxd.it/Hwo": {"title": "My Night at Maud's", "year": 1969, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
+    "https://boxd.it/23Ls": {"title": "La Collectionneuse", "year": 1967, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
+    "https://boxd.it/1Svo": {"title": "Love in the Afternoon", "year": 1972, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
+    "https://boxd.it/1WJO": {"title": "A Tale of Winter", "year": 1992, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
+    "https://boxd.it/1pZ0": {"title": "A Tale of Springtime", "year": 1990, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
+    "https://boxd.it/1WJY": {"title": "A Tale of Autumn", "year": 1998, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
+    "https://boxd.it/1WC4": {"title": "Pauline at the Beach", "year": 1983, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"}
   }
 }
