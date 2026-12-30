@@ -7,6 +7,7 @@ import type { Attribution, Film, FilmData, Mode, Selection } from './types'
 import { decadeOf, groupMap, groupOf, tally } from './lib/stats'
 import { STEPS, stepColor } from './lib/colors'
 import { loadFilmData } from './lib/data'
+import { reducedMotion } from './lib/motion'
 import { buildFeatures, sphericalMean, type CountryFeature } from './lib/world'
 
 const BASE = import.meta.env.BASE_URL
@@ -20,7 +21,7 @@ export default function App() {
   const [selection, setSelection] = useState<Selection | null>(null)
   const [decade, setDecade] = useState<number | null>(null)
   const [focusFilm, setFocusFilm] = useState<Film | null>(null)
-  const [rotate, setRotate] = useState(true)
+  const [rotate, setRotate] = useState(() => !reducedMotion())
   const [labelsOn, setLabelsOn] = useState(true)
   const [toast, setToast] = useState<string | null>(null)
 
@@ -140,8 +141,8 @@ export default function App() {
 
   useEffect(() => { if (toast) { const id = setTimeout(() => setToast(null), 7000); return () => clearTimeout(id) } }, [toast])
 
-  if (error) return <div className="splash">Couldn't load data. Run <code>npm run data</code> first.<br /><small>{error}</small></div>
-  if (!data || !t) return <div className="splash">Loading films…</div>
+  if (error) return <div className="splash" role="alert">Couldn't load data. Run <code>npm run data</code> first.<br /><small>{error}</small></div>
+  if (!data || !t) return <div className="splash" role="status">Loading films…</div>
 
   // stats
   const regionsTotal = data.regions.filter((r) => r.continent !== 'Antarctica').length
@@ -151,8 +152,21 @@ export default function App() {
   const perDecade = (d: number) => data.films.filter((f) => decadeOf(f.year) === d).length
   const maxDecade = Math.max(1, ...allDecades.map(perDecade))
 
+  // for screen readers: the globe in words, and what just changed
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+  const globeText = `Globe of the world, colored by the number of films from each ${mode}: `
+    + `${plural(t.films.length, 'film', 'films')} from ${plural(t.byCountry.size, 'country', 'countries')}. `
+    + (top ? `Most are from ${data.countries[top[0]].name}, with ${top[1].length}. ` : '')
+    + 'The Filters list has the same numbers and lets you choose a place.'
+  const selectedName = selection && (selection.kind === 'country' ? data.countries[selection.key].name : selection.key)
+  const selectedFilms = selection ? groupMap(t, selection.kind).get(selection.key)?.length ?? 0 : 0
+  const news = (selection ? `${selectedName} selected, ${plural(selectedFilms, 'film', 'films')}` : `Showing ${plural(t.films.length, 'film', 'films')}`)
+    + (decade == null ? '' : ` from the ${decade}s`)
+
   return (
     <div className="app">
+      <a className="skip-link" href="#films">Skip to the films</a>
+      <div className="sr-only" role="status">{news}</div>
       <Sidebar
         data={data} tally={t} mode={mode} setMode={(m) => { setMode(m); setSelection(null) }}
         attribution={attribution} setAttribution={setAttribution}
@@ -164,51 +178,52 @@ export default function App() {
 
       <main className="stage panel">
         <FilmGlobe
+          description={globeText}
           features={features} valueOf={valueOf} isSelected={isSelected} tooltip={tooltip}
           labels={labels} rings={selectedPoints} arcs={arcs} focus={focus}
           autoRotate={rotate} onPick={onPick}
         />
 
         <div className="toolbar">
-          <button className={rotate ? 'on' : ''} title="Auto-rotate" onClick={() => setRotate((r) => !r)}>⟳</button>
-          <button className={labelsOn ? 'on' : ''} title="Labels" onClick={() => setLabelsOn((l) => !l)}>☰</button>
-          <button title="Reset" onClick={() => { setSelection(null); setDecade(null); setExcluded(new Set()); setRotate(true) }}>⌂</button>
-          <div className="brand"><span>CINE</span>MUNDO</div>
+          <button className={rotate ? 'on' : ''} title="Auto-rotate" aria-label="Auto-rotate" aria-pressed={rotate} onClick={() => setRotate((r) => !r)}><span aria-hidden="true">⟳</span></button>
+          <button className={labelsOn ? 'on' : ''} title="Labels" aria-label="Labels" aria-pressed={labelsOn} onClick={() => setLabelsOn((l) => !l)}><span aria-hidden="true">☰</span></button>
+          <button title="Reset" aria-label="Reset" onClick={() => { setSelection(null); setDecade(null); setExcluded(new Set()); setRotate(!reducedMotion()) }}><span aria-hidden="true">⌂</span></button>
+          <h1 className="brand"><span>CINE</span>MUNDO</h1>
         </div>
 
         <div className="cards">
-          <div className="card"><div className="card-h"><span className="dot cyan" />DIARY</div>
-            <div className="kv"><span>films</span><b>{t.films.length}</b></div>
-            <div className="kv"><span>countries</span><b>{t.byCountry.size}</b></div>
-            <div className="kv"><span>directors</span><b>{new Set(t.films.flatMap((f) => (f.director ?? '').split(', ').filter(Boolean))).size}</b></div>
+          <div className="card"><h2 className="card-h"><span className="dot cyan" />DIARY</h2>
+            <div className="kv"><span>films</span> <b>{t.films.length}</b></div>
+            <div className="kv"><span>countries</span> <b>{t.byCountry.size}</b></div>
+            <div className="kv"><span>directors</span> <b>{new Set(t.films.flatMap((f) => (f.director ?? '').split(', ').filter(Boolean))).size}</b></div>
           </div>
-          <div className="card"><div className="card-h"><span className="dot violet" />COVERAGE</div>
-            <div className="kv"><span>continents</span><b>{t.byContinent.size}<i>/6</i></b></div>
-            <div className="kv"><span>regions</span><b>{t.byRegion.size}<i>/{regionsTotal}</i></b></div>
-            <div className="kv"><span>gaps</span><b className="warn">{regionsTotal - t.byRegion.size}</b></div>
+          <div className="card"><h2 className="card-h"><span className="dot violet" />COVERAGE</h2>
+            <div className="kv"><span>continents</span> <b>{t.byContinent.size}<i>/6</i></b></div>
+            <div className="kv"><span>regions</span> <b>{t.byRegion.size}<i>/{regionsTotal}</i></b></div>
+            <div className="kv"><span>gaps</span> <b className="warn">{regionsTotal - t.byRegion.size}</b></div>
           </div>
-          {top && <div className="card"><div className="card-h"><span className="dot orange" />TOP COUNTRY</div>
-            <div className="kv"><span>{data.countries[top[0]].name}</span><b>{top[1].length}</b></div>
-            <div className="kv"><span>share</span><b className="ok">{Math.round((top[1].length / t.films.length) * 100)}%</b></div>
+          {top && <div className="card"><h2 className="card-h"><span className="dot orange" />TOP COUNTRY</h2>
+            <div className="kv"><span>{data.countries[top[0]].name}</span> <b>{top[1].length}</b></div>
+            <div className="kv"><span>share</span> <b className="ok">{Math.round((top[1].length / t.films.length) * 100)}%</b></div>
           </div>}
         </div>
 
         <div className="bottom">
-          <div className="legend">
+          <div className="legend" aria-hidden="true">
             {STEPS.map((s) => <span key={s.label}><i style={{ background: stepColor(s.min) }} />{s.label}</span>)}
             <span className="muted">FILMS PER {mode.toUpperCase()}</span>
           </div>
-          <div className="decades" title="Filter by release decade">
+          <div className="decades" role="group" aria-label="Filter by release decade" title="Filter by release decade">
             {allDecades.map((d) => (
-              <button key={d} className={decade === d ? 'on' : ''} onClick={() => setDecade(decade === d ? null : d)}>
+              <button key={d} className={decade === d ? 'on' : ''} aria-pressed={decade === d} onClick={() => setDecade(decade === d ? null : d)}>
                 <i style={{ height: `${(perDecade(d) / maxDecade) * 26 + 2}px` }} />
-                <span>{String(d).slice(2)}s</span>
+                <span>{String(d).slice(2)}s<span className="sr-only">, {d} to {d + 9}, {plural(perDecade(d), 'film', 'films')}</span></span>
               </button>
             ))}
           </div>
           {last && <div className="readout">LAST WATCHED · {last.title.toUpperCase()} · {last.watched}</div>}
         </div>
-        {toast && <div className="toast">{toast}</div>}
+        <div role="status">{toast && <div className="toast">{toast}</div>}</div>
       </main>
 
       <DetailPanel data={data} tally={t} attribution={attribution} selection={selection} select={select} focusFilm={setFocusFilm} />

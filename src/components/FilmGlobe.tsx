@@ -3,6 +3,7 @@ import Globe, { type GlobeInstance } from 'globe.gl'
 import * as THREE from 'three'
 import type { CountryFeature } from '../lib/world'
 import { stepColor, withAlpha } from '../lib/colors'
+import { reducedMotion } from '../lib/motion'
 
 export interface GlobeLabel {
   key: string
@@ -21,6 +22,8 @@ export interface GlobeArc {
 }
 
 interface Props {
+  /** what screen readers say about the globe */
+  description: string
   features: CountryFeature[]
   /** count for the polygon's group (country, region or continent, depending on mode) */
   valueOf: (f: CountryFeature) => number
@@ -43,7 +46,7 @@ export default function FilmGlobe(props: Props) {
   // create once
   useEffect(() => {
     const el = host.current!
-    const g = new Globe(el, { animateIn: true })
+    const g = new Globe(el, { animateIn: !reducedMotion() })
       .backgroundColor('rgba(0,0,0,0)')
       .showGraticules(true)
       .showAtmosphere(true)
@@ -123,15 +126,15 @@ export default function FilmGlobe(props: Props) {
   }, [props.valueOf, props.isSelected, props.features])
 
   useEffect(() => { globe.current?.htmlElementsData(props.labels) }, [props.labels])
-  useEffect(() => { globe.current?.ringsData(props.rings) }, [props.rings])
+  useEffect(() => { globe.current?.ringsData(reducedMotion() ? [] : props.rings) }, [props.rings])
   useEffect(() => { globe.current?.arcsData(props.arcs) }, [props.arcs])
   useEffect(() => {
     const c = globe.current?.controls()
     if (c) c.autoRotate = props.autoRotate
   }, [props.autoRotate])
   useEffect(() => {
-    if (props.focus) globe.current?.pointOfView({ altitude: 1.9, ...props.focus }, 1100)
+    if (props.focus) globe.current?.pointOfView({ altitude: 1.9, ...props.focus }, reducedMotion() ? 0 : 1100)
   }, [props.focus])
 
-  return <div ref={host} className="globe-host" />
+  return <div ref={host} className="globe-host" role="img" aria-label={props.description} />
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { Attribution, Film, FilmData, Selection } from '../types'
 import { attributed, type Tally } from '../lib/stats'
 import { CONTINENT_COLORS } from '../lib/colors'
@@ -16,6 +16,52 @@ function ago(dateStr: string): string {
   return `${(days / 365).toFixed(1)}y ago`
 }
 
+function longDate(dateStr: string): string {
+  return new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+/** Words that screen readers say but the page doesn't show. */
+function Spoken({ children }: { children: ReactNode }) {
+  return <span className="sr-only">{children}</span>
+}
+
+interface FilmRowProps {
+  f: Film
+  countries: FilmData['countries']
+  focusFilm: (f: Film | null) => void
+}
+
+// Keep this outside DetailPanel. A component made inside it would be replaced on
+// every render, and the link would lose keyboard focus.
+function FilmRow({ f, countries: C, focusFilm }: FilmRowProps) {
+  const from = f.countries.map((c) => C[c]?.name).filter(Boolean).join(', ')
+  return (
+    <li>
+      <a className="film" href={f.uri} target="_blank" rel="noreferrer"
+        onMouseEnter={() => focusFilm(f)} onMouseLeave={() => focusFilm(null)}
+        onFocus={() => focusFilm(f)} onBlur={() => focusFilm(null)}>
+        <div className="film-top">
+          <span className="film-flags" aria-hidden="true">{f.countries.map((c, i) => (
+            <span key={c} className={i === 0 ? '' : 'co'} title={C[c]?.name}>{flag(C[c]?.iso2)}</span>
+          ))}</span>
+          <span className="film-title">{f.title}</span><Spoken>, </Spoken>
+          <span className="film-year">{f.year}</span>
+        </div>
+        <div className="film-meta">
+          {f.director ? <span><Spoken>. Directed by </Spoken>{f.director}</span> : <span aria-hidden="true">—</span>}
+          <span aria-hidden="true">{ago(f.watched)}</span>
+        </div>
+        <Spoken>. {from && `From ${from}. `}Watched {longDate(f.watched)}. Opens Letterboxd in a new tab</Spoken>
+      </a>
+    </li>
+  )
+}
+
+const TABS = [
+  { id: 'recent', label: 'Recently watched' },
+  { id: 'gaps', label: 'Gaps' },
+] as const
+
 interface Props {
   data: FilmData
   tally: Tally
@@ -29,45 +75,58 @@ export default function DetailPanel(p: Props) {
   const [tab, setTab] = useState<'recent' | 'gaps'>('recent')
   const C = p.data.countries
 
-  const FilmRow = ({ f }: { f: Film }) => (
-    <a className="film" href={f.uri} target="_blank" rel="noreferrer"
-      onMouseEnter={() => p.focusFilm(f)} onMouseLeave={() => p.focusFilm(null)}>
-      <div className="film-top">
-        <span className="film-flags">{f.countries.map((c, i) => (
-          <span key={c} className={i === 0 ? '' : 'co'} title={C[c]?.name}>{flag(C[c]?.iso2)}</span>
-        ))}</span>
-        <span className="film-title">{f.title}</span>
-        <span className="film-year">{f.year}</span>
-      </div>
-      <div className="film-meta">
-        <span>{f.director ?? '—'}</span>
-        <span>{ago(f.watched)}</span>
-      </div>
-    </a>
-  )
+  // Choosing something in this panel replaces its contents, including the button
+  // that was pressed. Move keyboard focus to the new contents, so it isn't lost.
+  const panel = useRef<HTMLElement>(null)
+  const moveFocus = useRef(false)
+  const pick = (s: Selection | null) => {
+    moveFocus.current = !!panel.current?.contains(document.activeElement)
+    p.select(s)
+  }
+  useEffect(() => {
+    if (moveFocus.current) panel.current?.focus({ preventScroll: true })
+    moveFocus.current = false
+  }, [p.selection])
+
+  const onTabKey = (e: KeyboardEvent) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || e.metaKey || e.ctrlKey || e.altKey) return
+    e.preventDefault()
+    const next = e.key === 'Home' ? 'recent' : e.key === 'End' ? 'gaps' : tab === 'recent' ? 'gaps' : 'recent'
+    setTab(next)
+    document.getElementById(`tab-${next}`)?.focus()
+  }
 
   if (!p.selection) {
     const recent = [...p.tally.films].sort((a, b) => b.watched.localeCompare(a.watched)).slice(0, 40)
     const gaps = p.data.regions.filter((r) => r.continent !== 'Antarctica' && !p.tally.byRegion.has(r.name))
     return (
-      <aside className="detail panel">
+      <aside className="detail panel" id="films" ref={panel} tabIndex={-1} aria-label="Films">
+        <h2 className="sr-only">Films</h2>
         <div className="tabs">
           <span className="dot green" />
-          <button className={tab === 'recent' ? 'on' : ''} onClick={() => setTab('recent')}>Recently watched</button>
-          <button className={tab === 'gaps' ? 'on' : ''} onClick={() => setTab('gaps')}>Gaps</button>
+          <div role="tablist" aria-label="Films" onKeyDown={onTabKey}>
+            {TABS.map(({ id, label }) => (
+              <button key={id} id={`tab-${id}`} role="tab" aria-selected={tab === id} aria-controls="films-tabpanel"
+                tabIndex={tab === id ? 0 : -1} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</button>
+            ))}
+          </div>
         </div>
         {tab === 'recent' ? (
-          <div className="list">{recent.map((f) => <FilmRow key={f.uri} f={f} />)}</div>
+          <div className="list" id="films-tabpanel" role="tabpanel" aria-labelledby="tab-recent">
+            <ul role="list">{recent.map((f) => <FilmRow key={f.uri} f={f} countries={C} focusFilm={p.focusFilm} />)}</ul>
+          </div>
         ) : (
-          <div className="list">
+          <div className="list" id="films-tabpanel" role="tabpanel" aria-labelledby="tab-gaps">
             <div className="hint">Regions with no films in your diary yet ({gaps.length} of {p.data.regions.length - 1}).</div>
-            {gaps.map((r) => (
-              <div key={r.name} className="gap-row" onClick={() => p.select({ kind: 'region', key: r.name })}>
-                <span className="dot hollow" style={{ borderColor: CONTINENT_COLORS[r.continent] }} />
-                <span>{r.name}</span>
-                <span className="muted">{r.continent}</span>
-              </div>
-            ))}
+            <ul role="list">{gaps.map((r) => (
+              <li key={r.name}>
+                <button className="gap-row" onClick={() => pick({ kind: 'region', key: r.name })}>
+                  <span className="dot hollow" style={{ borderColor: CONTINENT_COLORS[r.continent] }} />
+                  <span>{r.name}</span><Spoken>, </Spoken>
+                  <span className="muted">{r.continent}</span>
+                </button>
+              </li>
+            ))}</ul>
           </div>
         )}
         <div className="panel-foot"><span>{p.tally.films.length} FILMS</span></div>
@@ -100,63 +159,68 @@ export default function DetailPanel(p: Props) {
   const accent = CONTINENT_COLORS[continent ?? ''] ?? '#22d3ee'
 
   return (
-    <aside className="detail panel" style={{ ['--accent' as string]: accent }}>
+    <aside className="detail panel" id="films" ref={panel} tabIndex={-1} aria-label={`${title}, ${kind} detail`} style={{ ['--accent' as string]: accent }}>
       <div className="tabs">
         <span className="dot" style={{ background: accent }} />
-        <button className="on">{kind.toUpperCase()} DETAIL</button>
-        <button className="close" onClick={() => p.select(null)}>✕</button>
+        <span className="tab-title">{kind.toUpperCase()} DETAIL</span>
+        <button className="close" aria-label={`Close ${title}`} onClick={() => pick(null)}><span aria-hidden="true">✕</span></button>
       </div>
       <div className="detail-body">
         <div className="tags">
-          {continent && kind !== 'continent' && <span className="tag" onClick={() => p.select({ kind: 'continent', key: continent })}>{continent}</span>}
-          {country?.region && <span className="tag" onClick={() => p.select({ kind: 'region', key: country.region! })}>{country.region}</span>}
+          {continent && kind !== 'continent' && <button className="tag" onClick={() => pick({ kind: 'continent', key: continent })}>{continent}</button>}
+          {country?.region && <button className="tag" onClick={() => pick({ kind: 'region', key: country.region! })}>{country.region}</button>}
           <span className="tag hot">{films.length} FILMS</span>
           {kind !== 'country' && <span className="tag teal">{seen.length}/{members.length} COUNTRIES</span>}
         </div>
-        <h2>{country && <span className="big-flag">{flag(country.iso2)}</span>}{title}</h2>
+        <h2>{country && <span className="big-flag" aria-hidden="true">{flag(country.iso2)}</span>}{title}</h2>
         {country?.m49Region && <div className="sub mono">UN M49 · {country.m49Region}</div>}
 
         <div className="kv-grid">
-          <div><label>SHARE OF DIARY</label><b>{share}%</b></div>
-          <div><label>DIRECTORS</label><b>{directors.size}</b></div>
-          <div><label>OLDEST</label><b>{decades.length ? Math.min(...decades) : '—'}</b></div>
-          <div><label>NEWEST</label><b>{decades.length ? Math.max(...decades) : '—'}</b></div>
+          <div><span className="k">SHARE OF DIARY</span> <b>{share}%</b></div>
+          <div><span className="k">DIRECTORS</span> <b>{directors.size}</b></div>
+          <div><span className="k">OLDEST</span> <b>{decades.length ? Math.min(...decades) : '—'}</b></div>
+          <div><span className="k">NEWEST</span> <b>{decades.length ? Math.max(...decades) : '—'}</b></div>
         </div>
 
         {kind !== 'country' && (
           <>
-            <div className="section-label">COUNTRIES</div>
+            <h3 className="section-label">COUNTRIES</h3>
             <div className="breakdown">
+              <ul role="list">
               {breakdown.filter((b) => b.n > 0 || breakdown.length <= 30).slice(0, 40).map((b) => (
-                <div key={b.iso3} className={'bd-row' + (b.n ? '' : ' gap')} onClick={() => p.select({ kind: 'country', key: b.iso3 })}>
-                  <span>{flag(b.c.iso2)}</span><span className="name">{b.c.name}</span>
-                  <span className="bar"><i style={{ width: `${seen.length ? (b.n / Math.max(...seen.map((s) => s.n))) * 100 : 0}%` }} /></span>
-                  <span className="num">{b.n}</span>
-                </div>
+                <li key={b.iso3}>
+                  <button className={'bd-row' + (b.n ? '' : ' gap')} onClick={() => pick({ kind: 'country', key: b.iso3 })}>
+                    <span aria-hidden="true">{flag(b.c.iso2)}</span><span className="name">{b.c.name}</span>
+                    <span className="bar"><i style={{ width: `${seen.length ? (b.n / Math.max(...seen.map((s) => s.n))) * 100 : 0}%` }} /></span>
+                    <span className="num">{b.n}<Spoken> film{b.n === 1 ? '' : 's'}</Spoken></span>
+                  </button>
+                </li>
               ))}
+              </ul>
               {breakdown.length > 30 && <div className="hint">+ {breakdown.length - seen.length} countries with no films yet</div>}
             </div>
           </>
         )}
 
-        <div className="section-label">FILMS{films.length ? '' : ' — none yet'}</div>
+        <h3 className="section-label">FILMS{films.length ? '' : ' — none yet'}</h3>
         {films.length === 0 && <div className="hint">A gap in the map. Nothing from here in your diary yet.</div>}
-        <div className="list inline">{sorted.map((f) => <FilmRow key={f.uri} f={f} />)}</div>
+        {films.length > 0 && <ul className="list inline" role="list">{sorted.map((f) => <FilmRow key={f.uri} f={f} countries={C} focusFilm={p.focusFilm} />)}</ul>}
 
         {suggestion && country && (
           <>
-            <div className="section-label suggest-label">SUGGESTED FILMS</div>
+            <h3 className="section-label suggest-label">SUGGESTED FILMS</h3>
             <a className="film suggested" target="_blank" rel="noreferrer"
               href={`https://letterboxd.com/search/films/${encodeURIComponent(suggestion.title)}/`}>
               <div className="film-top">
-                <span className="film-flags"><span title={country.name}>{flag(country.iso2)}</span></span>
-                <span className="film-title">{suggestion.title}</span>
+                <span className="film-flags" aria-hidden="true"><span title={country.name}>{flag(country.iso2)}</span></span>
+                <span className="film-title">{suggestion.title}</span><Spoken>, </Spoken>
                 <span className="film-year">{suggestion.year}</span>
               </div>
               <div className="film-meta">
-                <span>{suggestion.director}</span>
+                <span><Spoken>. Directed by </Spoken>{suggestion.director}<Spoken>. </Spoken></span>
               </div>
               <div className="film-note">{suggestion.note}</div>
+              <Spoken> Opens a Letterboxd search in a new tab</Spoken>
             </a>
           </>
         )}
