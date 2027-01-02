@@ -65,6 +65,11 @@ doesn't answer within 4 seconds, it uses `films.json` instead.
   country. A country's detail panel shows its list, in order, below any films
   watched from there. Films already in the diary are left out. Edit or add
   entries by hand, then run `npm run data`.
+- **Festival lists**: `public/data/festival-lists.json` holds the Lists tab,
+  one list per festival and decade. It is edited by hand and isn't in
+  Supabase. Each film has its release `year`, its `festivalYear`, and the
+  `prize` it won. Where a festival had no main prize yet, `prize` says how the
+  film was shown and the list's `note` explains it.
 - **Upload in the browser**: the ⇪ CSV button loads any `watched.csv` and
   matches it against the metadata cache. Films that aren't in the cache yet
   are reported as unmatched.

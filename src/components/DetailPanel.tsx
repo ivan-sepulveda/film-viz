@@ -1,12 +1,9 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import type { Attribution, Film, FilmData, Selection } from '../types'
 import { attributed, type Tally } from '../lib/stats'
 import { CONTINENT_COLORS } from '../lib/colors'
-
-export function flag(iso2: string | null | undefined): string {
-  if (!iso2 || iso2.length !== 2) return '🏳'
-  return String.fromCodePoint(...[...iso2.toUpperCase()].map((ch) => 0x1f1a5 + ch.charCodeAt(0)))
-}
+import { Spoken, flag } from './shared'
+import FestivalLists from './FestivalLists'
 
 function ago(dateStr: string): string {
   const days = Math.round((Date.now() - new Date(dateStr + 'T12:00:00').getTime()) / 86400000)
@@ -18,11 +15,6 @@ function ago(dateStr: string): string {
 
 function longDate(dateStr: string): string {
   return new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
-}
-
-/** Words that screen readers say but the page doesn't show. */
-function Spoken({ children }: { children: ReactNode }) {
-  return <span className="sr-only">{children}</span>
 }
 
 interface FilmRowProps {
@@ -60,7 +52,10 @@ function FilmRow({ f, countries: C, focusFilm }: FilmRowProps) {
 const TABS = [
   { id: 'recent', label: 'Recently watched' },
   { id: 'gaps', label: 'Gaps' },
+  { id: 'lists', label: 'Lists' },
 ] as const
+
+type Tab = (typeof TABS)[number]['id']
 
 interface Props {
   data: FilmData
@@ -72,7 +67,8 @@ interface Props {
 }
 
 export default function DetailPanel(p: Props) {
-  const [tab, setTab] = useState<'recent' | 'gaps'>('recent')
+  const [tab, setTab] = useState<Tab>('recent')
+  const [listId, setListId] = useState('cannes-1970')
   const C = p.data.countries
 
   // Choosing something in this panel replaces its contents, including the button
@@ -91,7 +87,9 @@ export default function DetailPanel(p: Props) {
   const onTabKey = (e: KeyboardEvent) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || e.metaKey || e.ctrlKey || e.altKey) return
     e.preventDefault()
-    const next = e.key === 'Home' ? 'recent' : e.key === 'End' ? 'gaps' : tab === 'recent' ? 'gaps' : 'recent'
+    const at = TABS.findIndex((t) => t.id === tab)
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : at + (e.key === 'ArrowRight' ? 1 : -1)
+    const next = TABS[(to + TABS.length) % TABS.length].id
     setTab(next)
     document.getElementById(`tab-${next}`)?.focus()
   }
@@ -115,6 +113,8 @@ export default function DetailPanel(p: Props) {
           <div className="list" id="films-tabpanel" role="tabpanel" aria-labelledby="tab-recent">
             <ul role="list">{recent.map((f) => <FilmRow key={f.uri} f={f} countries={C} focusFilm={p.focusFilm} />)}</ul>
           </div>
+        ) : tab === 'lists' ? (
+          <FestivalLists diary={p.data.films} countries={C} listId={listId} setListId={setListId} />
         ) : (
           <div className="list" id="films-tabpanel" role="tabpanel" aria-labelledby="tab-gaps">
             <div className="hint">Regions with no films in your diary yet ({gaps.length} of {p.data.regions.length - 1}).</div>
