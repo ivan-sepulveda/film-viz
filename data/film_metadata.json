@@ -75,6 +75,7 @@
     "https://boxd.it/1WJO": {"title": "A Tale of Winter", "year": 1992, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
     "https://boxd.it/1pZ0": {"title": "A Tale of Springtime", "year": 1990, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
     "https://boxd.it/1WJY": {"title": "A Tale of Autumn", "year": 1998, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
-    "https://boxd.it/1WC4": {"title": "Pauline at the Beach", "year": 1983, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"}
+    "https://boxd.it/1WC4": {"title": "Pauline at the Beach", "year": 1983, "countries": ["FRA"], "director": "Éric Rohmer", "language": "French", "source": "curated"},
+    "https://boxd.it/26j2": {"title": "Pierrot le Fou", "year": 1965, "countries": ["FRA", "ITA"], "director": "Jean-Luc Godard", "language": "French", "source": "curated"}
   }
 }
