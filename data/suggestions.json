@@ -329,8 +329,7 @@
     ],
     "TUR": [
       {"title": "Once Upon a Time in Anatolia", "year": 2011, "director": "Nuri Bilge Ceylan", "note": "A night-long search for a body on the steppe"},
-      {"title": "Recep İvedik 5", "year": 2017, "director": "Togan Gökbakar", "note": "Turkey's rudest comic hero goes abroad; record 7.4 million tickets"},
-      {"title": "Recep İvedik 4", "year": 2014, "director": "Togan Gökbakar", "note": "Recep fights for his kids' football pitch; 7.4 million tickets"},
+      {"title": "Recep İvedik", "year": 2008, "director": "Togan Gökbakar", "note": "First outing for Turkey's rudest comic hero; over 3 million tickets in 17 days"},
       {"title": "Düğün Dernek", "year": 2013, "director": "Selçuk Aydemir", "note": "A father throws a wedding in Sivas; 7 million tickets"}
     ],
     "YEM": [
@@ -410,9 +409,8 @@
     ],
     "PHL": [
       {"title": "Manila in the Claws of Light", "year": 1975, "director": "Lino Brocka", "note": "A fisherman searches Manila for his lost love"},
-      {"title": "Hello, Love, Again", "year": 2024, "director": "Cathy Garcia-Sampana", "note": "The couple meets again in Canada; record ₱1.6 billion"},
       {"title": "Rewind", "year": 2023, "director": "Mae Cruz-Alviar", "note": "A husband gets one more day to save his wife; ₱924 million"},
-      {"title": "Hello, Love, Goodbye", "year": 2019, "director": "Cathy Garcia-Sampana", "note": "Two Filipino workers fall in love in Hong Kong; watch before Again"}
+      {"title": "Hello, Love, Goodbye", "year": 2019, "director": "Cathy Garcia-Sampana", "note": "Two Filipino workers fall in love in Hong Kong"}
     ],
     "SGP": [
       {"title": "Ilo Ilo", "year": 2013, "director": "Anthony Chen", "note": "A family and their Filipina maid; Caméra d'Or"},
@@ -472,7 +470,6 @@
     ],
     "RUS": [
       {"title": "Stalker", "year": 1979, "director": "Andrei Tarkovsky", "note": "A guide leads two men into the forbidden Zone"},
-      {"title": "Cheburashka 2", "year": 2026, "director": "Dmitry Dyachenko", "note": "The furry orange-lover grows up and rebels; Russia's top earner"},
       {"title": "Cheburashka", "year": 2023, "director": "Dmitry Dyachenko", "note": "The Soviet cartoon creature in live action; about $94 million"},
       {"title": "Stalingrad", "year": 2013, "director": "Fedor Bondarchuk", "note": "Soldiers defend one apartment building in 1942; $68 million"}
     ],
@@ -754,7 +751,6 @@
     ],
     "COL": [
       {"title": "Embrace of the Serpent", "year": 2015, "director": "Ciro Guerra", "note": "Black-and-white Amazon journey; Oscar-nominated"},
-      {"title": "El paseo 4", "year": 2016, "director": "Juan Camilo Pinzón", "note": "A family holiday goes wrong in Miami; record 1.69 million tickets"},
       {"title": "Uno al año no hace daño", "year": 2014, "director": "Juan Camilo Pinzón", "note": "Comedy about family parties and drinking; 1.63 million tickets"},
       {"title": "El paseo", "year": 2010, "director": "Harold Trompetero", "note": "The road trip that started the series; 1.5 million tickets"}
     ],
