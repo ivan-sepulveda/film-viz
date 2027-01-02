@@ -561,7 +561,16 @@
       {"title": "Bicycle Thieves", "year": 1948, "director": "Vittorio De Sica", "note": "The essential Italian neorealist film"},
       {"title": "Life Is Beautiful", "year": 1997, "director": "Roberto Benigni", "note": "A father shields his son in a camp; $230 million worldwide"},
       {"title": "Last Tango in Paris", "year": 1972, "director": "Bernardo Bertolucci", "note": "Two strangers in an empty flat; $96 million, and a disputed shoot"},
-      {"title": "Buen Camino", "year": 2025, "director": "Gennaro Nunziante", "note": "Checco Zalone walks the Camino; Italy's own record, €76 million"}
+      {"title": "Buen Camino", "year": 2025, "director": "Gennaro Nunziante", "note": "Checco Zalone walks the Camino; Italy's own record, €76 million"},
+      {"title": "Rome, Open City", "year": 1945, "director": "Roberto Rossellini", "note": "The Resistance in occupied Rome; Grand Prix at Cannes"},
+      {"title": "Paisan", "year": 1946, "director": "Roberto Rossellini", "note": "Six stories follow the Allies north through Italy"},
+      {"title": "La Terra Trema", "year": 1948, "director": "Luchino Visconti", "note": "Sicilian fishermen try to break free of the wholesalers, played by real villagers"},
+      {"title": "Umberto D.", "year": 1952, "director": "Vittorio De Sica", "note": "A pensioner and his dog face eviction"},
+      {"title": "Big Deal on Madonna Street", "year": 1958, "director": "Mario Monicelli", "note": "Small-time crooks bungle a pawnshop burglary"},
+      {"title": "Rocco and His Brothers", "year": 1960, "director": "Luchino Visconti", "note": "Five brothers move from the south to Milan; Special Jury Prize at Venice"},
+      {"title": "L'Avventura", "year": 1960, "director": "Michelangelo Antonioni", "note": "A woman vanishes on an island and her friends drift on; Jury Prize at Cannes"},
+      {"title": "Il Sorpasso", "year": 1962, "director": "Dino Risi", "note": "A loudmouth takes a shy student on a holiday road trip"},
+      {"title": "Before the Revolution", "year": 1964, "director": "Bernardo Bertolucci", "note": "A young man in Parma is torn between politics and his aunt"}
     ],
     "MKD": [
       {"title": "Before the Rain", "year": 1994, "director": "Milcho Manchevski", "note": "Three linked stories; Golden Lion"},
@@ -611,7 +620,17 @@
     "DEU": [
       {"title": "Wings of Desire", "year": 1987, "director": "Wim Wenders", "note": "Angels listen in over divided Berlin"},
       {"title": "Perfume: The Story of a Murderer", "year": 2006, "director": "Tom Tykwer", "note": "A killer hunts for the perfect scent, in English; $135 million worldwide"},
-      {"title": "Manitou's Shoe", "year": 2001, "director": "Michael Herbig", "note": "Spoof of German westerns (Der Schuh des Manitu); about $75 million"}
+      {"title": "Manitou's Shoe", "year": 2001, "director": "Michael Herbig", "note": "Spoof of German westerns (Der Schuh des Manitu); about $75 million"},
+      {"title": "Metropolis", "year": 1927, "director": "Fritz Lang", "note": "A master's son finds the workers who run his city underground"},
+      {"title": "Nosferatu", "year": 1922, "director": "F. W. Murnau", "note": "Count Orlok brings the plague; the unofficial Dracula"},
+      {"title": "Dr. Mabuse, the Gambler", "year": 1922, "director": "Fritz Lang", "note": "A master of disguise runs Berlin's underworld by hypnosis"},
+      {"title": "Aguirre, the Wrath of God", "year": 1972, "director": "Werner Herzog", "note": "Klaus Kinski leads a doomed search for El Dorado"},
+      {"title": "The Merchant of Four Seasons", "year": 1972, "director": "Rainer Werner Fassbinder", "note": "A Munich fruit seller is worn down by his family"},
+      {"title": "Ali: Fear Eats the Soul", "year": 1974, "director": "Rainer Werner Fassbinder", "note": "A cleaner in her sixties marries a younger Moroccan man; critics' prize at Cannes"},
+      {"title": "The Enigma of Kaspar Hauser", "year": 1974, "director": "Werner Herzog", "note": "A man raised in a cellar meets the world; Grand Prix at Cannes"},
+      {"title": "Kings of the Road", "year": 1976, "director": "Wim Wenders", "note": "Two men drive the East German border fixing cinema projectors; critics' prize at Cannes"},
+      {"title": "The American Friend", "year": 1977, "director": "Wim Wenders", "note": "Dennis Hopper's Ripley draws a picture framer into murder"},
+      {"title": "The Marriage of Maria Braun", "year": 1979, "director": "Rainer Werner Fassbinder", "note": "A war bride climbs with postwar Germany; best actress at Berlin"}
     ],
     "LUX": [
       {"title": "Gutland", "year": 2017, "director": "Govinda Van Maele", "note": "A drifter in a village with secrets"},
@@ -777,6 +796,31 @@
       {"title": "From Afar", "year": 2015, "director": "Lorenzo Vigas", "note": "Golden Lion; an uneasy bond in Caracas"},
       {"title": "Bad Hair", "year": 2013, "director": "Mariana Rondón", "note": "A boy wants straight hair and his mother panics; Golden Shell at San Sebastián"},
       {"title": "The Smoking Fish", "year": 1977, "director": "Román Chalbaud", "note": "Power games in a seaside brothel; a national classic"}
+    ],
+    "FRA": [
+      {"title": "Napoleon", "year": 1927, "director": "Abel Gance", "note": "Abel Gance's silent epic, ending across three screens"},
+      {"title": "Grand Illusion", "year": 1937, "director": "Jean Renoir", "note": "French prisoners plan an escape in the First World War; nominated for the best picture Oscar"},
+      {"title": "The Rules of the Game", "year": 1939, "director": "Jean Renoir", "note": "Masters and servants misbehave at a country house on the eve of war"},
+      {"title": "Children of Paradise", "year": 1945, "director": "Marcel Carné", "note": "Four men love one woman in the theatres of 1830s Paris"},
+      {"title": "Beauty and the Beast", "year": 1946, "director": "Jean Cocteau", "note": "Jean Cocteau's fairy tale, with living candelabras"},
+      {"title": "The 400 Blows", "year": 1959, "director": "François Truffaut", "note": "A Paris schoolboy runs out of chances; best director at Cannes"},
+      {"title": "Shoot the Piano Player", "year": 1960, "director": "François Truffaut", "note": "A bar pianist with a past is pulled into his brothers' trouble"},
+      {"title": "Breathless", "year": 1960, "director": "Jean-Luc Godard", "note": "A car thief and an American student in Paris; best director at Berlin"},
+      {"title": "Band of Outsiders", "year": 1964, "director": "Jean-Luc Godard", "note": "Three friends plan a robbery and race through the Louvre"},
+      {"title": "Weekend", "year": 1967, "director": "Jean-Luc Godard", "note": "A couple's drive to the country turns into the end of civilisation"},
+      {"title": "Le Boucher", "year": 1970, "director": "Claude Chabrol", "note": "A village teacher suspects the butcher who is courting her"}
+    ],
+    "JPN": [
+      {"title": "Ikiru", "year": 1952, "director": "Akira Kurosawa", "note": "A dying bureaucrat tries to build a playground"},
+      {"title": "Tokyo Story", "year": 1953, "director": "Yasujirō Ozu", "note": "Ageing parents visit children who are too busy for them"},
+      {"title": "Ugetsu", "year": 1953, "director": "Kenji Mizoguchi", "note": "Two men chase profit and glory in wartime, and one meets a ghost; Silver Lion at Venice"},
+      {"title": "Seven Samurai", "year": 1954, "director": "Akira Kurosawa", "note": "Farmers hire swordsmen to hold off bandits; Silver Lion at Venice"},
+      {"title": "Sansho the Bailiff", "year": 1954, "director": "Kenji Mizoguchi", "note": "A governor's children are sold into slavery; Silver Lion at Venice"},
+      {"title": "High and Low", "year": 1963, "director": "Akira Kurosawa", "note": "A shoe executive faces ransom for the wrong child"},
+      {"title": "Death by Hanging", "year": 1968, "director": "Nagisa Oshima", "note": "An execution fails and the officials don't know what to do next"}
+    ],
+    "GBR": [
+      {"title": "Blow-Up", "year": 1966, "director": "Michelangelo Antonioni", "note": "A London photographer may have caught a murder on film; top prize at Cannes"}
     ]
   }
 }

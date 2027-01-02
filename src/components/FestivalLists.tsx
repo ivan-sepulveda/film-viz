@@ -17,6 +17,10 @@ const KOSOVO = { name: 'Kosovo', iso2: 'XK' }
 const plain = (title: string) =>
   title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, 'and').replace(/^the /, '').replace(/[^\p{L}\p{N}]/gu, '')
 
+const groupOf = (l: FestivalList) => l.festival ?? 'Other lists'
+const letterboxdUrl = (f: FestivalFilm) =>
+  f.letterboxd ? `https://letterboxd.com/film/${f.letterboxd}/` : `https://letterboxd.com/search/films/${encodeURIComponent(f.title)}/`
+
 export default function FestivalLists({ diary, countries: C, listId, setListId }: Props) {
   const [lists, setLists] = useState<FestivalList[] | null>(null)
   const [failed, setFailed] = useState(false)
@@ -32,7 +36,7 @@ export default function FestivalLists({ diary, countries: C, listId, setListId }
   }, [diary])
   const watched = (f: FestivalFilm) => !!diaryYears.get(plain(f.title))?.some((y) => Math.abs(y - f.year) <= 1)
 
-  const festivals = [...new Set(lists?.map((l) => l.festival))]
+  const groups = [...new Set(lists?.map(groupOf))]
   const list = lists?.find((l) => l.id === listId) ?? lists?.[0]
   const seen = list?.films.filter(watched).length ?? 0
 
@@ -40,17 +44,17 @@ export default function FestivalLists({ diary, countries: C, listId, setListId }
     <div className="list" id="films-tabpanel" role="tabpanel" aria-labelledby="tab-lists">
       {!list ? <div className="hint" role="status">{failed ? "Couldn't load the lists. Reload the page to try again." : 'Loading lists…'}</div> : (
         <>
-          <select className="list-picker" aria-label="Festival and decade" value={list.id} onChange={(e) => setListId(e.target.value)}>
-            {festivals.map((name) => (
+          <select className="list-picker" aria-label="Film list" value={list.id} onChange={(e) => setListId(e.target.value)}>
+            {groups.map((name) => (
               <optgroup key={name} label={name}>
-                {lists!.filter((l) => l.festival === name).map((l) => <option key={l.id} value={l.id}>{l.festival} {l.decade}s</option>)}
+                {lists!.filter((l) => groupOf(l) === name).map((l) => <option key={l.id} value={l.id}>{l.name ?? `${l.festival} ${l.decade}s`}</option>)}
               </optgroup>
             ))}
           </select>
           <div className="hint" role="status">{list.films.length} films, {seen} in your diary.{list.note && ` ${list.note}`}</div>
           <ul role="list">{list.films.map((f) => (
-            <li key={`${f.festivalYear} ${f.prize} ${f.title}`}>
-              <a className="film" target="_blank" rel="noreferrer" href={`https://letterboxd.com/search/films/${encodeURIComponent(f.title)}/`}>
+            <li key={`${f.festivalYear} ${f.prize} ${f.title} ${f.year}`}>
+              <a className="film" target="_blank" rel="noreferrer" href={letterboxdUrl(f)}>
                 <div className="film-top">
                   <span className="film-flags" aria-hidden="true">{f.countries.map((c, i) => {
                     const country = c === 'XKX' ? KOSOVO : C[c]
@@ -63,8 +67,8 @@ export default function FestivalLists({ diary, countries: C, listId, setListId }
                   <span><Spoken>. Directed by </Spoken>{f.director}</span>
                   {watched(f) && <span className="film-watched"><Spoken>. </Spoken>Watched</span>}
                 </div>
-                <div className="film-note"><Spoken>. </Spoken>{f.prize}, {f.festivalYear}</div>
-                <Spoken>. Opens a Letterboxd search in a new tab</Spoken>
+                {f.prize && <div className="film-note"><Spoken>. </Spoken>{f.prize}, {f.festivalYear}</div>}
+                <Spoken>. Opens {f.letterboxd ? 'Letterboxd' : 'a Letterboxd search'} in a new tab</Spoken>
               </a>
             </li>
           ))}</ul>

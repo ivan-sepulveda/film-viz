@@ -152,7 +152,8 @@ export default function DetailPanel(p: Props) {
   const seen = breakdown.filter((b) => b.n > 0)
 
   // films to watch next, leaving out any that are already in the diary
-  const suggestions = ((kind === 'country' && p.data.suggestions?.[key]) || [])
+  const from = country ? [key] : members.map(([iso3]) => iso3).sort((a, b) => C[a].name.localeCompare(C[b].name))
+  const suggestions = from.flatMap((iso3) => (p.data.suggestions?.[iso3] ?? []).map((s) => ({ ...s, iso3 })))
     .filter((s) => !p.data.films.some((f) => f.title === s.title && f.year === s.year))
 
   const continent = country?.continent ?? (kind === 'region' ? p.data.regions.find((r) => r.name === key)?.continent : key)
@@ -206,21 +207,21 @@ export default function DetailPanel(p: Props) {
         {films.length === 0 && <div className="hint">A gap in the map. Nothing from here in your diary yet.</div>}
         {films.length > 0 && <ul className="list inline" role="list">{sorted.map((f) => <FilmRow key={f.uri} f={f} countries={C} focusFilm={p.focusFilm} />)}</ul>}
 
-        {suggestions.length > 0 && country && (
+        {suggestions.length > 0 && (
           <>
-            <h3 className="section-label suggest-label">SUGGESTED FILMS</h3>
+            <h3 className="section-label suggest-label">SUGGESTED FILMS{country ? '' : ` · ${suggestions.length}`}</h3>
             <ul className="list inline" role="list">
               {suggestions.map((s) => (
-                <li key={s.title}>
+                <li key={`${s.iso3} ${s.title}`}>
                   <a className="film suggested" target="_blank" rel="noreferrer"
                     href={`https://letterboxd.com/search/films/${encodeURIComponent(s.title)}/`}>
                     <div className="film-top">
-                      <span className="film-flags" aria-hidden="true"><span title={country.name}>{flag(country.iso2)}</span></span>
+                      <span className="film-flags" aria-hidden="true"><span title={C[s.iso3].name}>{flag(C[s.iso3].iso2)}</span></span>
                       <span className="film-title">{s.title}</span><Spoken>, </Spoken>
                       <span className="film-year">{s.year}</span>
                     </div>
                     <div className="film-meta">
-                      <span><Spoken>. Directed by </Spoken>{s.director}<Spoken>. </Spoken></span>
+                      <span><Spoken>. {!country && `From ${C[s.iso3].name}. `}Directed by </Spoken>{s.director}<Spoken>. </Spoken></span>
                     </div>
                     <div className="film-note">{s.note}</div>
                     <Spoken> Opens a Letterboxd search in a new tab</Spoken>

@@ -44,16 +44,20 @@ export interface FestivalFilm {
   director: string
   /** ISO alpha-3, main production country first */
   countries: string[]
-  /** the award it won there, or how it was shown */
-  prize: string
-  /** the year of the festival, often the year after the film's release */
-  festivalYear: number
+  /** festival lists only: the award it won there, or how it was shown */
+  prize?: string
+  /** festival lists only: the year of the festival, often the year after the film's release */
+  festivalYear?: number
+  /** the film's Letterboxd page name, where known. Without it the link is a title search. */
+  letterboxd?: string
 }
 
 export interface FestivalList {
   id: string
-  festival: string
-  decade: number
+  /** festival lists have a festival and a decade, any other list has a name */
+  festival?: string
+  decade?: number
+  name?: string
   /** where the list isn't simply the main prize winners, what it holds instead */
   note?: string
   films: FestivalFilm[]
