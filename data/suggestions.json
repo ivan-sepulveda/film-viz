@@ -304,6 +304,13 @@
     "CRI": [{"title": "Clara Sola", "year": 2021, "director": "Nathalie Álvarez Mesén", "note": "A woman seen as a healer breaks free"}],
     "GTM": [{"title": "Ixcanul", "year": 2015, "director": "Jayro Bustamante", "note": "A Kaqchikel girl on a volcano's slopes; Berlin prize"}],
     "HND": [{"title": "Morazán", "year": 2017, "director": "Hispano Durón", "note": "Honduras's first Oscar submission"}],
+    "MEX": [
+      {"title": "Amores Perros", "year": 2000, "director": "Alejandro González Iñárritu", "note": "A car crash ties three Mexico City stories together; Oscar-nominated"},
+      {"title": "Y Tu Mamá También", "year": 2001, "director": "Alfonso Cuarón", "note": "Two teenage boys and an older woman on a road trip; by the director of Roma"},
+      {"title": "El Topo", "year": 1970, "director": "Alejandro Jodorowsky", "note": "Surreal, violent western; an early midnight-movie hit in New York"},
+      {"title": "Alucarda", "year": 1977, "director": "Juan López Moctezuma", "note": "Two orphans and demonic possession in a convent; shot in English"},
+      {"title": "Cronos", "year": 1992, "director": "Guillermo del Toro", "note": "An antique dealer finds a device that grants eternal life; del Toro's first feature"}
+    ],
     "NIC": [{"title": "La Yuma", "year": 2009, "director": "Florence Jaugey", "note": "A young woman boxer in Managua"}],
     "PAN": [{"title": "Plaza Catedral", "year": 2021, "director": "Abner Benaim", "note": "A grieving woman and a street kid"}],
     "SLV": [{"title": "Malacrianza", "year": 2014, "director": "César Arturo Menéndez", "note": "A piñata seller gets an extortion letter"}],
@@ -330,8 +337,7 @@
     "ECU": [{"title": "Ratas, ratones, rateros", "year": 1999, "director": "Sebastián Cordero", "note": "Petty crooks in Quito and Guayaquil"}],
     "PER": [
       {"title": "The Milk of Sorrow", "year": 2009, "director": "Claudia Llosa", "note": "Golden Bear; a daughter carries her mother's trauma"},
-      {"title": "¡Asu mare! 2", "year": 2015, "director": "Ricardo Maldonado", "note": "The comedian chases love in 1990s Lima; record 3.08 million tickets"},
-      {"title": "¡Asu mare!", "year": 2013, "director": "Ricardo Maldonado", "note": "Carlos Alcántara's life story, so watch it before 2; 3.04 million tickets"}
+      {"title": "¡Asu mare!", "year": 2013, "director": "Ricardo Maldonado", "note": "Carlos Alcántara's life story, played for laughs; 3.04 million tickets"}
     ],
     "PRY": [{"title": "The Heiresses", "year": 2018, "director": "Marcelo Martinessi", "note": "An Asunción heiress reinvents herself; Berlin prizes"}],
     "URY": [{"title": "Whisky", "year": 2004, "director": "Juan Pablo Rebella, Pablo Stoll", "note": "Deadpan comedy of a sock-factory owner"}],
