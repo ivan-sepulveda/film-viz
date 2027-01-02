@@ -63,7 +63,8 @@ doesn't answer within 4 seconds, it uses `films.json` instead.
   are listed in `scripts/geo.py`.
 - **Suggested films**: `data/suggestions.json` holds a list of films per
   country. A country's detail panel shows its list, in order, below any films
-  watched from there. Films already in the diary are left out. Edit or add
+  watched from there. A continent or region shows the lists of all its
+  countries. Films already in the diary are left out. Edit or add
   entries by hand, then run `npm run data`.
 - **Festival lists**: `public/data/festival-lists.json` holds the Lists tab,
   one list per festival and decade, plus named lists such as Scorsese's
