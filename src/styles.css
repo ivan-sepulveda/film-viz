@@ -183,7 +183,7 @@ h1, h2, h3 { margin: 0; font: inherit; }
   .cards { display: none; }
 }
 
-/* suggested starter film for an empty country */
+/* suggested films for a country */
 .suggest-label { margin-top: 18px; color: var(--warn); }
 .film.suggested { border: 1px dashed rgba(251,191,36,.45); background: rgba(251,191,36,.04); }
 .film.suggested:hover { border-color: var(--warn); background: rgba(251,191,36,.08); }

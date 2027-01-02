@@ -151,9 +151,9 @@ export default function DetailPanel(p: Props) {
     .sort((a, b) => b.n - a.n || a.c.name.localeCompare(b.c.name))
   const seen = breakdown.filter((b) => b.n > 0)
 
-  // films to start with, only while no film in the whole diary has this as its main country
-  const hasPrimary = kind === 'country' && p.data.films.some((f) => f.countries[0] === key)
-  const suggestions = (kind === 'country' && !hasPrimary && p.data.suggestions?.[key]) || []
+  // films to watch next, leaving out any that are already in the diary
+  const suggestions = ((kind === 'country' && p.data.suggestions?.[key]) || [])
+    .filter((s) => !p.data.films.some((f) => f.title === s.title && f.year === s.year))
 
   const continent = country?.continent ?? (kind === 'region' ? p.data.regions.find((r) => r.name === key)?.continent : key)
   const accent = CONTINENT_COLORS[continent ?? ''] ?? '#22d3ee'

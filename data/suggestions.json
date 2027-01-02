@@ -1,7 +1,11 @@
 {
-  "_about": "Films to start with, per country, shown when no watched film has that country as its main country. Keyed by ISO alpha-3 and listed in the order they appear. The first is a starter pick; where there are more, they are the country's biggest films at the box office, or its best-known ones where no reliable figures exist. Countries left out (tiny territories, places with no film to point to) just show the 'none yet' note. Edit freely.",
+  "_about": "Films to start with, per country, shown next to any watched films from that country. Films already in the diary are left out. Keyed by ISO alpha-3 and listed in the order they appear. The first is a starter pick; where there are more, they are the country's biggest films at the box office, or its best-known ones where no reliable figures exist. Countries left out (tiny territories, places with no film to point to) just show the 'none yet' note. Edit freely.",
   "suggestions": {
-    "AGO": [{"title": "Air Conditioner", "year": 2020, "director": "Fradique", "note": "Luanda's air conditioners start falling from buildings"}],
+    "AGO": [
+      {"title": "Air Conditioner", "year": 2020, "director": "Fradique", "note": "Luanda's air conditioners start falling from buildings"},
+      {"title": "Santana", "year": 2020, "director": "Maradona Dias dos Santos, Chris Roland", "note": "Two brothers chase a drug lord; the first Angolan film on Netflix"},
+      {"title": "Njinga: Queen of Angola", "year": 2013, "director": "Sérgio Graciano", "note": "The 17th-century queen who fought the Portuguese"}
+    ],
     "CAF": [{"title": "The Silence of the Forest", "year": 2003, "director": "Didier Ouénangaré, Bassek Ba Kobhio", "note": "Often called the first Central African feature"}],
     "CMR": [{"title": "Quartier Mozart", "year": 1992, "director": "Jean-Pierre Bekolo", "note": "Wild, playful comedy from a Yaoundé neighbourhood"}],
     "COD": [
@@ -25,8 +29,16 @@
       {"title": "Nairobi Half Life", "year": 2012, "director": "David 'Tosh' Gitonga", "note": "An aspiring actor falls in with a gang; Kenya's reported record"},
       {"title": "Disconnect", "year": 2018, "director": "David 'Tosh' Gitonga, Michael Jones", "note": "Dating in Nairobi; one of Kenya's hits of 2018"}
     ],
-    "MDG": [{"title": "Tabataba", "year": 1988, "director": "Raymond Rajaonarivelo", "note": "The 1947 uprising seen from a village; shown at Cannes"}],
-    "MOZ": [{"title": "The Train of Salt and Sugar", "year": 2016, "director": "Licínio Azevedo", "note": "A dangerous train journey during the civil war"}],
+    "MDG": [
+      {"title": "Tabataba", "year": 1988, "director": "Raymond Rajaonarivelo", "note": "The 1947 uprising seen from a village; shown at Cannes"},
+      {"title": "When the Stars Meet the Sea", "year": 1996, "director": "Raymond Rajaonarivelo", "note": "A boy born during an eclipse is feared for his powers"},
+      {"title": "Disco Afrika: A Malagasy Story", "year": 2023, "director": "Luck Razanajaona", "note": "A young sapphire miner comes home to corruption; an Oscar submission"}
+    ],
+    "MOZ": [
+      {"title": "The Train of Salt and Sugar", "year": 2016, "director": "Licínio Azevedo", "note": "A dangerous train journey during the civil war"},
+      {"title": "Redemption (Resgate)", "year": 2019, "director": "Mickey Fonseca", "note": "An ex-convict inherits a dangerous debt; Mozambique's first film on Netflix"},
+      {"title": "Sleepwalking Land", "year": 2007, "director": "Teresa Prata", "note": "A boy searches for his family in the civil war, from Mia Couto's novel"}
+    ],
     "MUS": [{"title": "Lonbraz Kann", "year": 2014, "director": "David Constantin", "note": "A sugar-mill village faces closure"}],
     "MWI": [{"title": "The Road to Sunrise", "year": 2017, "director": "Shemu Joyah", "note": "Malawi's first Oscar submission"}],
     "RWA": [{"title": "Grey Matter", "year": 2011, "director": "Kivu Ruhorahoza", "note": "A filmmaker tries to make a film about the genocide"}],
@@ -38,10 +50,18 @@
       {"title": "Tug of War", "year": 2021, "director": "Amil Shivji", "note": "Love and resistance in 1950s Zanzibar; Tanit d'Or at Carthage"},
       {"title": "Binti", "year": 2021, "director": "Seko Shamte", "note": "Four women in Dar es Salaam; Tanzania's first film on Netflix"}
     ],
-    "UGA": [{"title": "Who Killed Captain Alex?", "year": 2010, "director": "Nabwana I.G.G.", "note": "Zero-budget Wakaliwood action. Pure joy"}],
+    "UGA": [
+      {"title": "Who Killed Captain Alex?", "year": 2010, "director": "Nabwana I.G.G.", "note": "Zero-budget Wakaliwood action. Pure joy"},
+      {"title": "Bad Black", "year": 2016, "director": "Nabwana I.G.G.", "note": "More Wakaliwood mayhem; Audience Award at Fantastic Fest"},
+      {"title": "The Girl in the Yellow Jumper", "year": 2020, "director": "Loukman Ali", "note": "Twisty thriller; the first Ugandan film on Netflix"}
+    ],
     "ZMB": [{"title": "I Am Not a Witch", "year": 2017, "director": "Rungano Nyoni", "note": "Satire set in a Zambian 'witch camp' (credited mostly UK)"}],
     "ZWE": [{"title": "Neria", "year": 1993, "director": "Godwin Mawuru", "note": "A widow fights her in-laws for her home"}],
-    "DZA": [{"title": "Chronicle of the Years of Fire", "year": 1975, "director": "Mohammed Lakhdar-Hamina", "note": "Palme d'Or; the road to independence"}],
+    "DZA": [
+      {"title": "Chronicle of the Years of Fire", "year": 1975, "director": "Mohammed Lakhdar-Hamina", "note": "Palme d'Or; the road to independence"},
+      {"title": "The Battle of Algiers", "year": 1966, "director": "Gillo Pontecorvo", "note": "The fight for the Casbah; Golden Lion (made with Italy)"},
+      {"title": "Omar Gatlato", "year": 1976, "director": "Merzak Allouache", "note": "A macho young man falls for a voice on a tape"}
+    ],
     "EGY": [
       {"title": "Cairo Station", "year": 1958, "director": "Youssef Chahine", "note": "Noir set in Cairo's main train station"},
       {"title": "Welad Rizk 3", "year": 2024, "director": "Tarek Al Eryan", "note": "The Rizk brothers take on one more heist; about EGP 260 million"},
@@ -49,7 +69,11 @@
       {"title": "Siko Siko", "year": 2025, "director": "Omar El Mohandes", "note": "Two cousins get in over their heads; about EGP 185 million"}
     ],
     "LBY": [{"title": "Lion of the Desert", "year": 1980, "director": "Moustapha Akkad", "note": "Epic of Omar Mukhtar's resistance to Italy"}],
-    "MAR": [{"title": "The Mother of All Lies", "year": 2023, "director": "Asmae El Moudir", "note": "Family memories rebuilt with clay figurines; Cannes prize"}],
+    "MAR": [
+      {"title": "The Mother of All Lies", "year": 2023, "director": "Asmae El Moudir", "note": "Family memories rebuilt with clay figurines; Cannes prize"},
+      {"title": "In Search of My Wife's Husband", "year": 1993, "director": "Mohamed Abderrahman Tazi", "note": "A jeweller needs his ex-wife to remarry first; about 1 million tickets"},
+      {"title": "Road to Kabul", "year": 2012, "director": "Brahim Chkiri", "note": "A friend bound for Holland ends up in Afghanistan; over 400,000 tickets"}
+    ],
     "SDN": [
       {"title": "Goodbye Julia", "year": 2023, "director": "Mohamed Kordofani", "note": "First Sudanese film at Cannes"},
       {"title": "You Will Die at Twenty", "year": 2019, "director": "Amjad Abu Alala", "note": "A boy grows up under a prophecy of early death; Venice prize"},
@@ -65,9 +89,17 @@
     ],
     "BEN": [{"title": "An African Storm", "year": 2017, "director": "Sylvestre Amoussou", "note": "A president nationalises foreign companies; FESPACO prize"}],
     "BFA": [{"title": "Yaaba", "year": 1989, "director": "Idrissa Ouédraogo", "note": "Two kids befriend a village outcast"}],
-    "CIV": [{"title": "Night of the Kings", "year": 2020, "director": "Philippe Lacôte", "note": "A storyteller must survive the night in Abidjan's prison"}],
+    "CIV": [
+      {"title": "Night of the Kings", "year": 2020, "director": "Philippe Lacôte", "note": "A storyteller must survive the night in Abidjan's prison"},
+      {"title": "Black and White in Color", "year": 1976, "director": "Jean-Jacques Annaud", "note": "French colonists go to war in 1915; Oscar winner for Ivory Coast"},
+      {"title": "Bal Poussière", "year": 1989, "director": "Henri Duparc", "note": "A rich farmer wants a sixth wife; one of Duparc's biggest successes"}
+    ],
     "CPV": [{"title": "Ilhéu de Contenda", "year": 1996, "director": "Leão Lopes", "note": "Family and change on the island of Fogo"}],
-    "GHA": [{"title": "Love Brewed in the African Pot", "year": 1981, "director": "Kwaw Ansah", "note": "Beloved Ghanaian classic"}],
+    "GHA": [
+      {"title": "Love Brewed in the African Pot", "year": 1981, "director": "Kwaw Ansah", "note": "Beloved Ghanaian classic"},
+      {"title": "Heritage Africa", "year": 1989, "director": "Kwaw Ansah", "note": "A colonial official gives up his culture; top prize at FESPACO"},
+      {"title": "The Burial of Kojo", "year": 2018, "director": "Blitz Bazawule", "note": "A girl enters a spirit world to save her father; on Netflix in 2019"}
+    ],
     "GIN": [{"title": "Dakan", "year": 1997, "director": "Mohamed Camara", "note": "Two young men in love, against their families"}],
     "GNB": [{"title": "Mortu Nega", "year": 1988, "director": "Flora Gomes", "note": "The end of the independence war"}],
     "MLI": [{"title": "Yeelen", "year": 1987, "director": "Souleymane Cissé", "note": "Mythic quest; Jury Prize at Cannes"}],
@@ -88,20 +120,40 @@
     "KGZ": [{"title": "Beshkempir", "year": 1998, "director": "Aktan Abdykalykov", "note": "Coming of age in a village; Locarno prize"}],
     "TJK": [{"title": "Flight of the Bee", "year": 1998, "director": "Jamshed Usmonov, Min Byung-hun", "note": "A neighbour feud over a latrine"}],
     "TKM": [{"title": "Little Angel, Make Me Happy", "year": 1992, "director": "Usman Saparov", "note": "Wartime childhood in a Turkmen village"}],
-    "UZB": [{"title": "Tashkent, City of Bread", "year": 1968, "director": "Shukhrat Abbasov", "note": "A Russian boy flees famine to Tashkent in 1921"}],
-    "CHN": [{"title": "Still Life", "year": 2006, "director": "Jia Zhangke", "note": "Golden Lion; a town drowning under the Three Gorges Dam"}],
+    "UZB": [
+      {"title": "Tashkent, City of Bread", "year": 1968, "director": "Shukhrat Abbasov", "note": "A Russian boy flees famine to Tashkent in 1921"},
+      {"title": "Abdullajon", "year": 1991, "director": "Zulfikar Musakov", "note": "An alien boy lands in a village; a comedy dedicated to Spielberg"},
+      {"title": "Super Kelinchak", "year": 2008, "director": "Bakhrom Yakubov", "note": "A modern bride takes on a traditional mother-in-law"}
+    ],
+    "CHN": [
+      {"title": "Still Life", "year": 2006, "director": "Jia Zhangke", "note": "Golden Lion; a town drowning under the Three Gorges Dam"},
+      {"title": "Ne Zha 2", "year": 2025, "director": "Jiaozi", "note": "The boy demon takes on the dragons, so start with Ne Zha (2019); over $2.2 billion"},
+      {"title": "The Battle at Lake Changjin", "year": 2021, "director": "Chen Kaige, Tsui Hark, Dante Lam", "note": "State-backed Korean War epic; $913 million"}
+    ],
     "MAC": [{"title": "Sisterhood", "year": 2016, "director": "Tracy Choi", "note": "A woman returns to Macau and a lost friendship"}],
     "MNG": [{"title": "If Only I Could Hibernate", "year": 2023, "director": "Zoljargal Purevdash", "note": "A teen in Ulaanbaatar's ger district fights for school"}],
     "PRK": [{"title": "Pulgasari", "year": 1985, "director": "Shin Sang-ok", "note": "A kaiju film made by a kidnapped South Korean director"}],
     "ARE": [{"title": "Zinzana", "year": 2015, "director": "Majid Al Ansari", "note": "Tense one-room thriller in a desert police station"}],
     "BHR": [{"title": "A Bahraini Tale", "year": 2006, "director": "Bassam Al-Thawadi", "note": "A family in 1967 Manama"}],
-    "IRQ": [{"title": "The President's Cake", "year": 2025, "director": "Hasan Hadi", "note": "A girl must bake a cake for Saddam's birthday; Caméra d'Or"}],
+    "IRN": [
+      {"title": "A Separation", "year": 2011, "director": "Asghar Farhadi", "note": "A couple's split spirals into a court case; Oscar winner, $24 million worldwide"},
+      {"title": "Seventy Thirty", "year": 2024, "director": "Bahram Afshari", "note": "Two schemers must keep a lottery winner alive; Iran's box office record"}
+    ],
+    "IRQ": [
+      {"title": "The President's Cake", "year": 2025, "director": "Hasan Hadi", "note": "A girl must bake a cake for Saddam's birthday; Caméra d'Or"},
+      {"title": "Son of Babylon", "year": 2010, "director": "Mohamed Al-Daradji", "note": "A boy and his grandmother search for his father after Saddam's fall"},
+      {"title": "Ahlaam", "year": 2006, "director": "Mohamed Al-Daradji", "note": "Patients escape a bombed Baghdad psychiatric hospital in 2003"}
+    ],
     "ISR": [{"title": "Waltz with Bashir", "year": 2008, "director": "Ari Folman", "note": "Animated documentary about the 1982 Lebanon war"}],
     "JOR": [{"title": "Theeb", "year": 2014, "director": "Naji Abu Nowar", "note": "Bedouin western set in 1916; Oscar-nominated"}],
     "KWT": [{"title": "The Cruel Sea (Bas Ya Bahar)", "year": 1972, "director": "Khalid Al Siddiq", "note": "Pearl divers before oil; Kuwait's landmark film"}],
     "LBN": [{"title": "Capernaum", "year": 2018, "director": "Nadine Labaki", "note": "A Beirut boy sues his parents; Cannes Jury Prize"}],
     "PSE": [{"title": "Divine Intervention", "year": 2002, "director": "Elia Suleiman", "note": "Deadpan, Tati-like comedy; Cannes Jury Prize"}],
-    "SAU": [{"title": "Wadjda", "year": 2012, "director": "Haifaa al-Mansour", "note": "A girl wants a bicycle; first feature shot fully in Saudi Arabia"}],
+    "SAU": [
+      {"title": "Wadjda", "year": 2012, "director": "Haifaa al-Mansour", "note": "A girl wants a bicycle; first feature shot fully in Saudi Arabia"},
+      {"title": "7 Dogs", "year": 2026, "director": "Adil El Arbi, Bilall Fallah", "note": "An Interpol officer teams up with a crook; a reported $24.6 million"},
+      {"title": "Sattar", "year": 2022, "director": "Abdullah Al-Arak", "note": "A hopeless wrestler finds an odd manager; over 900,000 tickets"}
+    ],
     "SYR": [{"title": "The Dupes", "year": 1972, "director": "Tewfik Saleh", "note": "Three Palestinians try to cross the desert in a water tank"}],
     "TUR": [
       {"title": "Once Upon a Time in Anatolia", "year": 2011, "director": "Nuri Bilge Ceylan", "note": "A night-long search for a body on the steppe"},
@@ -109,8 +161,16 @@
       {"title": "Recep İvedik 4", "year": 2014, "director": "Togan Gökbakar", "note": "Recep fights for his kids' football pitch; 7.4 million tickets"},
       {"title": "Düğün Dernek", "year": 2013, "director": "Selçuk Aydemir", "note": "A father throws a wedding in Sivas; 7 million tickets"}
     ],
-    "YEM": [{"title": "10 Days Before the Wedding", "year": 2018, "director": "Amr Gamal", "note": "A couple in Aden tries to marry after the war"}],
-    "AFG": [{"title": "Osama", "year": 2003, "director": "Siddiq Barmak", "note": "A girl disguised as a boy under the Taliban"}],
+    "YEM": [
+      {"title": "10 Days Before the Wedding", "year": 2018, "director": "Amr Gamal", "note": "A couple in Aden tries to marry after the war"},
+      {"title": "I Am Nojoom, Age 10 and Divorced", "year": 2014, "director": "Khadija al-Salami", "note": "A girl asks a judge for a divorce; Yemen's first Oscar submission"},
+      {"title": "A New Day in Old Sana'a", "year": 2005, "director": "Bader Ben Hirsi", "note": "A groom falls for the wrong woman; shown at Cannes"}
+    ],
+    "AFG": [
+      {"title": "Osama", "year": 2003, "director": "Siddiq Barmak", "note": "A girl disguised as a boy under the Taliban"},
+      {"title": "Kabuli Kid", "year": 2008, "director": "Barmak Akram", "note": "A Kabul taxi driver finds a baby in his back seat; Venice Critics' Week"},
+      {"title": "Earth and Ashes", "year": 2004, "director": "Atiq Rahimi", "note": "An old man and his grandson carry terrible news; shown at Cannes"}
+    ],
     "BGD": [
       {"title": "The Clay Bird", "year": 2002, "director": "Tareque Masud", "note": "A boy at a madrasa as 1971 approaches; Cannes FIPRESCI"},
       {"title": "Borbaad", "year": 2025, "director": "Mehedi Hassan Hridoy", "note": "Shakib Khan action romance; the biggest Bangladeshi hit"},
@@ -125,7 +185,11 @@
       {"title": "Dhurandhar: The Revenge", "year": 2026, "director": "Aditya Dhar", "note": "Spy sequel, so start with Dhurandhar (2025); ₹1,852 crore worldwide"}
     ],
     "LKA": [{"title": "Gamperaliya", "year": 1963, "director": "Lester James Peries", "note": "A village family as the old order fades"}],
-    "NPL": [{"title": "The Black Hen", "year": 2015, "director": "Min Bahadur Bham", "note": "Two boys chase a hen during the civil war; Venice prize"}],
+    "NPL": [
+      {"title": "The Black Hen", "year": 2015, "director": "Min Bahadur Bham", "note": "Two boys chase a hen during the civil war; Venice prize"},
+      {"title": "Purna Bahadur Ko Sarangi", "year": 2024, "director": "Saroj Poudel", "note": "A poor musician fights for his son's schooling; record Rs 46.9 crore"},
+      {"title": "Gauthali", "year": 2026, "director": "Kapil Rijal", "note": "A schoolgirl forced into marriage; Rs 26.3 crore, second on the all-time list"}
+    ],
     "PAK": [
       {"title": "Joyland", "year": 2022, "director": "Saim Sadiq", "note": "A man falls for a trans dancer; briefly banned in Pakistan"},
       {"title": "The Legend of Maula Jatt", "year": 2022, "director": "Bilal Lashari", "note": "Blood-feud epic in Punjabi; Pakistan's biggest film by far"},
@@ -147,7 +211,11 @@
       {"title": "Now and Ever", "year": 2019, "director": "Christina Kyi", "note": "A marriage shaped by secrets; 2.4 billion kyat"},
       {"title": "I'm Rose, Darling", "year": 2015, "director": "Wyne", "note": "A housekeeper's grandson and a rich girl trade places; a local hit"}
     ],
-    "MYS": [{"title": "Sepet", "year": 2004, "director": "Yasmin Ahmad", "note": "A tender romance across Malay and Chinese lines"}],
+    "MYS": [
+      {"title": "Sepet", "year": 2004, "director": "Yasmin Ahmad", "note": "A tender romance across Malay and Chinese lines"},
+      {"title": "Mat Kilau", "year": 2022, "director": "Syamsul Yusof", "note": "Malay warriors against the British in Pahang; record RM97 million"},
+      {"title": "Blood Brothers: Bara Naga", "year": 2025, "director": "Syafiq Yusof, Abhilash Chandra", "note": "Loyalty and betrayal in the underworld; RM76 million"}
+    ],
     "PHL": [
       {"title": "Manila in the Claws of Light", "year": 1975, "director": "Lino Brocka", "note": "A fisherman searches Manila for his lost love"},
       {"title": "Hello, Love, Again", "year": 2024, "director": "Cathy Garcia-Sampana", "note": "The couple meets again in Canada; record ₱1.6 billion"},
@@ -173,7 +241,11 @@
     "CZE": [{"title": "Daisies", "year": 1966, "director": "Věra Chytilová", "note": "Anarchic, colourful Czech New Wave"}],
     "HUN": [{"title": "Son of Saul", "year": 2015, "director": "László Nemes", "note": "Oscar winner set inside Auschwitz"}],
     "MDA": [{"title": "Carbon", "year": 2022, "director": "Ion Borș", "note": "Dark road comedy about a body found in 1992"}],
-    "POL": [{"title": "Ida", "year": 2013, "director": "Paweł Pawlikowski", "note": "A novice nun learns her family's past; Oscar winner"}],
+    "POL": [
+      {"title": "Ida", "year": 2013, "director": "Paweł Pawlikowski", "note": "A novice nun learns her family's past; Oscar winner"},
+      {"title": "Knights of the Teutonic Order", "year": 1960, "director": "Aleksander Ford", "note": "The road to the Battle of Grunwald; over 30 million viewers in Poland"},
+      {"title": "With Fire and Sword", "year": 1999, "director": "Jerzy Hoffman", "note": "Love and war in the 1648 Cossack uprising; 7.2 million tickets"}
+    ],
     "ROU": [{"title": "4 Months, 3 Weeks and 2 Days", "year": 2007, "director": "Cristian Mungiu", "note": "Palme d'Or; one day in 1987 Bucharest"}],
     "RUS": [
       {"title": "Stalker", "year": 1979, "director": "Andrei Tarkovsky", "note": "A guide leads two men into the forbidden Zone"},
@@ -213,7 +285,11 @@
     "AUT": [{"title": "Revanche", "year": 2008, "director": "Götz Spielmann", "note": "A heist gone wrong turns into revenge; Oscar-nominated"}],
     "BEL": [{"title": "Rosetta", "year": 1999, "director": "Jean-Pierre Dardenne, Luc Dardenne", "note": "Palme d'Or; a teenager desperate for work"}],
     "CHE": [{"title": "My Life as a Zucchini", "year": 2016, "director": "Claude Barras", "note": "Stop-motion orphanage story, funny and moving"}],
-    "DEU": [{"title": "Wings of Desire", "year": 1987, "director": "Wim Wenders", "note": "Angels listen in over divided Berlin"}],
+    "DEU": [
+      {"title": "Wings of Desire", "year": 1987, "director": "Wim Wenders", "note": "Angels listen in over divided Berlin"},
+      {"title": "Perfume: The Story of a Murderer", "year": 2006, "director": "Tom Tykwer", "note": "A killer hunts for the perfect scent, in English; $135 million worldwide"},
+      {"title": "Manitou's Shoe", "year": 2001, "director": "Michael Herbig", "note": "Spoof of German westerns (Der Schuh des Manitu); about $75 million"}
+    ],
     "LUX": [{"title": "Gutland", "year": 2017, "director": "Govinda Van Maele", "note": "A drifter in a village with secrets"}],
     "NLD": [{"title": "Character", "year": 1997, "director": "Mike van Diem", "note": "A son and his tyrant father; Oscar winner"}],
     "BHS": [{"title": "Children of God", "year": 2010, "director": "Kareem Mortimer", "note": "Love and homophobia on the islands"}],
@@ -231,7 +307,11 @@
     "NIC": [{"title": "La Yuma", "year": 2009, "director": "Florence Jaugey", "note": "A young woman boxer in Managua"}],
     "PAN": [{"title": "Plaza Catedral", "year": 2021, "director": "Abner Benaim", "note": "A grieving woman and a street kid"}],
     "SLV": [{"title": "Malacrianza", "year": 2014, "director": "César Arturo Menéndez", "note": "A piñata seller gets an extortion letter"}],
-    "CAN": [{"title": "Incendies", "year": 2010, "director": "Denis Villeneuve", "note": "Twins trace their mother's past; Oscar-nominated"}],
+    "CAN": [
+      {"title": "Incendies", "year": 2010, "director": "Denis Villeneuve", "note": "Twins trace their mother's past; Oscar-nominated"},
+      {"title": "Porky's", "year": 1981, "director": "Bob Clark", "note": "Raunchy teen comedy set in Florida (made with the US); reported $160 million"},
+      {"title": "Bon Cop, Bad Cop", "year": 2006, "director": "Érik Canuel", "note": "An Ontario cop and a Quebec cop share a case; $12.6 million"}
+    ],
     "GRL": [{"title": "Nuummioq", "year": 2009, "director": "Otto Rosing, Torben Bech", "note": "First Greenlandic feature at Sundance"}],
     "AUS": [{"title": "Picnic at Hanging Rock", "year": 1975, "director": "Peter Weir", "note": "Schoolgirls vanish in 1900; by the Truman Show director"}],
     "NZL": [{"title": "Hunt for the Wilderpeople", "year": 2016, "director": "Taika Waititi", "note": "Deadpan bush adventure, very Wes Anderson"}],
@@ -248,7 +328,11 @@
       {"title": "El paseo", "year": 2010, "director": "Harold Trompetero", "note": "The road trip that started the series; 1.5 million tickets"}
     ],
     "ECU": [{"title": "Ratas, ratones, rateros", "year": 1999, "director": "Sebastián Cordero", "note": "Petty crooks in Quito and Guayaquil"}],
-    "PER": [{"title": "The Milk of Sorrow", "year": 2009, "director": "Claudia Llosa", "note": "Golden Bear; a daughter carries her mother's trauma"}],
+    "PER": [
+      {"title": "The Milk of Sorrow", "year": 2009, "director": "Claudia Llosa", "note": "Golden Bear; a daughter carries her mother's trauma"},
+      {"title": "¡Asu mare! 2", "year": 2015, "director": "Ricardo Maldonado", "note": "The comedian chases love in 1990s Lima; record 3.08 million tickets"},
+      {"title": "¡Asu mare!", "year": 2013, "director": "Ricardo Maldonado", "note": "Carlos Alcántara's life story, so watch it before 2; 3.04 million tickets"}
+    ],
     "PRY": [{"title": "The Heiresses", "year": 2018, "director": "Marcelo Martinessi", "note": "An Asunción heiress reinvents herself; Berlin prizes"}],
     "URY": [{"title": "Whisky", "year": 2004, "director": "Juan Pablo Rebella, Pablo Stoll", "note": "Deadpan comedy of a sock-factory owner"}],
     "VEN": [{"title": "From Afar", "year": 2015, "director": "Lorenzo Vigas", "note": "Golden Lion; an uneasy bond in Caracas"}]
