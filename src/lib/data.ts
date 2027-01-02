@@ -1,4 +1,4 @@
-import type { Country, Film, FilmData, Suggestion } from '../types'
+import type { Country, FestivalList, Film, FilmData, Suggestion } from '../types'
 
 // The publishable key is meant to be public: visitors can only read these tables.
 const SUPABASE_URL = 'https://roiawhotbspdllxqvjmd.supabase.co'
@@ -48,4 +48,11 @@ export async function loadFilmData(base: string): Promise<FilmData> {
     }),
   ])
   return { ...file, ...live }
+}
+
+/** The festival lists, loaded when the Lists tab is first opened. */
+export async function loadFestivalLists(base: string): Promise<FestivalList[]> {
+  const r = await fetch(`${base}data/festival-lists.json`)
+  if (!r.ok) throw new Error(`festival-lists.json: HTTP ${r.status}`)
+  return ((await r.json()) as { lists: FestivalList[] }).lists
 }

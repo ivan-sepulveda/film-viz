@@ -38,6 +38,27 @@ export interface Suggestion {
   note: string
 }
 
+export interface FestivalFilm {
+  title: string
+  year: number
+  director: string
+  /** ISO alpha-3, main production country first */
+  countries: string[]
+  /** the award it won there, or how it was shown */
+  prize: string
+  /** the year of the festival, often the year after the film's release */
+  festivalYear: number
+}
+
+export interface FestivalList {
+  id: string
+  festival: string
+  decade: number
+  /** where the list isn't simply the main prize winners, what it holds instead */
+  note?: string
+  films: FestivalFilm[]
+}
+
 export type Mode = 'country' | 'continent' | 'region'
 /** primary: a film counts only for its main country. all: for every co-producing country. */
 export type Attribution = 'primary' | 'all'
